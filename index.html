@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BerryMetall – KabelProfit Pro (Light, Logo-BG)</title>
+<meta name="color-scheme" content="light">
+<style>
+:root{
+  --accent:#33906C;
+  --bg:#F8F8F8; --card:#ffffff; --muted:#5f6b7a; --fg:#0c1220; --line:#e5e7eb;
+  --bad:#b91c1c; --mid:#b45309; --ok:#166534;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial;background:var(--bg);color:var(--fg)}
+.shell{max-width:1200px;margin:0 auto;padding:0 14px}
+header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:10}
+.headWrap{display:flex;align-items:center;gap:14px;padding:12px 0}
+.logoImg{height:48px;width:auto;display:block}
+.prog{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:700;padding:8px 12px;border-radius:999px;border:1px solid #33906C33;background:#33906C12;color:#0c1220}
+.dot{height:10px;width:10px;border-radius:50%;background:var(--accent)}
+.accentLine{height:3px;background:var(--accent);border-radius:2px}
+main{padding:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px; box-shadow:0 1px 2px rgba(0,0,0,.04)}
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+input,select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media(max-width:1000px){.grid2{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)} .grid2{grid-template-columns:repeat(2,1fr)}}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+button{background:#fff;color:var(--fg);border:1px solid var(--line);padding:10px 12px;border-radius:10px;cursor:pointer}
+button:hover{border-color:#cbd5e1}
+.btnAccent{border-color:#33906C;background:#33906C;color:#fff}
+.btnAccent:hover{filter:brightness(0.98)}
+table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden; background:#fff}
+thead th{background:#f8fafc;color:#334155;text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+tbody td{padding:10px 8px;border-top:1px solid var(--line)}
+.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.gain{font-weight:700;padding:2px 8px;border-radius:8px;display:inline-block}
+.g-ok{background:#16a34a22;color:#14532d} .g-mid{background:#f59e0b22;color:#92400e} .g-bad{background:#ef444422;color:#7f1d1d}
+.note{font-size:12px;color:#475569}
+footer{color:#475569;font-size:12px;padding:16px 0;text-align:center;background:var(--bg)}
+</style>
+</head>
+<body>
+<header>
+  <div class="shell headWrap">
+    <img class="logoImg" src="('#F8F8F8', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAAAwCAYAAA...')" alt="BerryMetall Logo">
+    <div class="prog" title="Programmname"><span class="dot"></span> KabelProfit&nbsp;Pro</div>
+  </div>
+  <div class="shell"><div class="accentLine"></div></div>
+</header>
+
+<main class="shell">
+  <section class="card">
+    <div class="grid" style="margin-bottom:10px">
+      <div><label>Kabelkategorie</label>
+        <select id="kind">
+          <option value="starre">Starre Leitungen (NYM/NYY)</option>
+          <option value="litze">Litzenkabel (H05VV-F/H07RN-F/…)</option>
+          <option value="fein">Feinkabel/Daten (USB/HDMI/LAN/LiYY/CY)</option>
+          <option value="antenne">Antenne (Koax)</option>
+          <option value="telefon">Telefon (J-Y(St)Y / A-2Y(L)2Y)</option>
+          <option value="hybrid">Hybrid-Litze (2 dicke + 4 dünne)</option>
+          <option value="alle">Alle</option>
+        </select>
+      </div>
+      <div><label>🟦 Einkaufspreis Kabel (€/kg)</label><input id="buy" inputmode="decimal" value="2,00"></div>
+      <div><label>🟩 Verkaufspreis Kabel (€/kg)</label><input id="sell" inputmode="decimal" value="2,70"></div>
+    </div>
+
+    <div class="grid2">
+      <div><label>🟧 Granulatpreis <b>starr</b> (€/kg)</label><input id="cuRigid" inputmode="decimal" value="8,30"></div>
+      <div><label>🟧 Granulatpreis <b>litze</b> (€/kg)</label><input id="cuLitz" inputmode="decimal" value="8,00"></div>
+      <div><label>⚡ Stromleistung (kW)</label><input id="powerKW" inputmode="decimal" value="13"></div>
+      <div><label>⚡ Strompreis (€/kWh)</label><input id="energyPrice" inputmode="decimal" value="0,35"></div>
+      <div><label>🚀 Durchsatz (kg/h)</label><input id="throughput" inputmode="decimal" value="150"></div>
+      <div><label>👷 Arbeitslohn (€/h)</label><input id="laborPH" inputmode="decimal" value="17"></div>
+      <div><label>🧱 PVC-Entsorgung (€/kg PVC)</label><input id="pvcDisposal" inputmode="decimal" value="0"></div>
+      <div><label>📉 Abfallquote (%)</label><input id="lossPct" inputmode="decimal" value="0,5"></div>
+      <div><label>🎨 Akzentfarbe (HEX)</label><input id="brandHex" value="#33906C" placeholder="#33906C"></div>
+      <div style="align-self:end"><button class="btnAccent" id="applyBrand">Brand-Farbe übernehmen</button></div>
+    </div>
+    <div class="note" style="margin-top:6px">Komma <b>oder</b> Punkt ist ok. Starr-Preis gilt für „Starre/Telefon/Hybrid“, Litzen-Preis für „Litze/Feinkabel/Antenne“.</div>
+    <div class="actions" style="margin-top:10px">
+      <button class="btnAccent" id="btnRecalc">Neu berechnen</button>
+      <button id="btnSort">Nach Gewinn sortieren (↓)</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <table id="tbl">
+      <thead><tr><th>Bezeichnung</th><th>Cu-Anteil (%)</th><th>Gewinn gegenüber Handel (€/kg)</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <b>7) Spezialfälle – bitte trennen, nicht granulieren:</b>
+    <ul class="note">
+      <li><b>CCA</b> (Kupfer-beschichtetes Aluminium) – sehr niedriger Cu-Ertrag</li>
+      <li><b>Cu-Stahl</b> (z. B. Koax-Innenleiter) – Magnettest!</li>
+      <li><b>Alu-Stromkabel</b> (NYY-Al) – kein Kupfer</li>
+      <li><b>Stahlarmierung</b> bei Erdkabeln – Cu-% stark reduziert</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="shell">© BerryMetall · KabelProfit Pro (Light · Logo-Hintergrund)</footer>
+
+<script>
+const DATA = {
+  starre:[
+    {n:"NYM-J 3×1,5",cu:31.9},{n:"NYM-J 4×1,5",cu:36.2},{n:"NYM-J 5×1,5",cu:37.9},
+    {n:"NYM-J 3×2,5",cu:37.9},{n:"NYM-J 4×2,5",cu:41.7},{n:"NYM-J 5×2,5",cu:44.4},
+    {n:"NYM-J 3×4",cu:43.4},{n:"NYM-J 5×4",cu:46.8},{n:"NYM-J 3×6",cu:54.9},
+    {n:"NYM-J 5×6",cu:53.3},{n:"NYM-J 3×10",cu:61.9},{n:"NYM-J 5×10",cu:56.5},
+    {n:"NYM-J 3×16",cu:56.3},{n:"NYM-J 5×16",cu:56.9},{n:"NYM-J 3×25",cu:58.5},
+    {n:"NYM-J 5×25",cu:60.3},{n:"NYM-J 3×35",cu:64.3},{n:"NYM-J 5×35",cu:77.8},
+    {n:"NYY-J 3×1,5",cu:22.6},{n:"NYY-J 4×1,5",cu:26.4},{n:"NYY-J 5×1,5",cu:26.7},
+    {n:"NYY-J 3×2,5",cu:30.0},{n:"NYY-J 4×2,5",cu:33.1},{n:"NYY-J 5×2,5",cu:34.3},
+    {n:"NYY-J 3×4",cu:34.9},{n:"NYY-J 5×4",cu:40.0},{n:"NYY-J 3×6",cu:41.2},
+    {n:"NYY-J 5×6",cu:47.2},{n:"NYY-J 3×10",cu:49.7},{n:"NYY-J 5×10",cu:54.6},
+    {n:"NYY-J 3×16",cu:58.5},{n:"NYY-J 5×16",cu:61.4},{n:"NYY-J 3×25",cu:61.5},
+    {n:"NYY-J 5×25",cu:61.5},{n:"NYY-J 3×35",cu:70.0},{n:"NYY-J 5×35",cu:70.0}
+  ],
+  litze:[
+    {n:"H05VV-F 3G1,5",cu:35.0},{n:"H07RN-F 3G2,5",cu:40.0},{n:"H05RR-F 3G1,5",cu:36.0},
+    {n:"ÖLFLEX Classic 110 5G1,5",cu:38.0}
+  ],
+  fein:[
+    {n:"LiYY 12×0,34",cu:32.0},{n:"CY 8×0,5 (geschirmt)",cu:45.0},{n:"LAN Cat6",cu:28.0},
+    {n:"USB/HDMI gemischt",cu:25.0},{n:"Lautsprecherkabel Cu",cu:60.0}
+  ],
+  antenne:[
+    {n:"Koax RG6 (Cu-Version)",cu:25.0},{n:"Koax RG6 (CCA/Stahlkern)",cu:8.0}
+  ],
+  telefon:[
+    {n:"J-Y(St)Y 2×2×0,6",cu:48.0},{n:"J-Y(St)Y 10×2×0,6",cu:42.0},{n:"J-Y(St)Y 50×2×0,6",cu:36.0},
+    {n:"A-2Y(L)2Y 10×2×0,6",cu:35.0}
+  ],
+  hybrid:[
+    {n:"Servo/Hybrid 2×2,5 + 4×0,75",cu:50.0},{n:"Robotik PUR 3×1,5 + 5×0,5 (Schirm)",cu:48.0}
+  ]
+};
+
+let sortDesc=true;
+function toNum(v){if(v==null)return 0;v=String(v).trim().replace(/\s/g,'').replace(',','.');const x=parseFloat(v);return isFinite(x)?x:0}
+function euro2(n){return (Math.round(n*100)/100).toFixed(2)}
+function badge(x){return '<span class="gain '+(x<0?'g-bad':(x<1.5?'g-mid':'g-ok'))+'">'+euro2(x)+'</span>'}
+function isRigid(kind){return (kind==='starre'||kind==='telefon'||kind==='hybrid')}
+function inputs(){
+  const buy=toNum(document.getElementById('buy').value), sell=toNum(document.getElementById('sell').value);
+  const cuRigid=toNum(document.getElementById('cuRigid').value), cuLitz=toNum(document.getElementById('cuLitz').value);
+  const kw=toNum(document.getElementById('powerKW').value), ePrice=toNum(document.getElementById('energyPrice').value);
+  const thr=Math.max(1,toNum(document.getElementById('throughput').value)), laborPH=toNum(document.getElementById('laborPH').value);
+  const pvc=toNum(document.getElementById('pvcDisposal').value), loss=toNum(document.getElementById('lossPct').value)/100;
+  const energyPKG=(kw*ePrice)/thr, laborPKG=laborPH/thr, tradeProfit=sell-buy;
+  return {buy,cuRigid,cuLitz,energyPKG,laborPKG,pvc,loss,tradeProfit}
+}
+function dataFor(kind){
+  if(kind==='alle'){return [].concat(
+    DATA.starre.map(x=>({...x,kind:'starre'})),
+    DATA.litze.map(x=>({...x,kind:'litze'})),
+    DATA.fein.map(x=>({...x,kind:'fein'})),
+    DATA.antenne.map(x=>({...x,kind:'antenne'})),
+    DATA.telefon.map(x=>({...x,kind:'telefon'})),
+    DATA.hybrid.map(x=>({...x,kind:'hybrid'}))
+  )}
+  return DATA[kind].map(x=>({...x,kind}))
+}
+function recalc(){
+  const kind=document.getElementById('kind').value, inp=inputs();
+  const rows=dataFor(kind).map(r=>{
+    const cuPct=r.cu/100, cuPrice=isRigid(r.kind)?inp.cuRigid:inp.cuLitz;
+    const granWithLoss=cuPct*(1-inp.loss)*cuPrice;
+    const costs=inp.energyPKG+inp.laborPKG+(1-cuPct)*inp.pvc;
+    const netGran=granWithLoss - inp.buy - costs;
+    const netAdv=netGran - inp.tradeProfit;
+    return {name:r.n, cu:r.cu, gain:netAdv}
+  });
+  rows.sort((a,b)=>sortDesc?(b.gain-a.gain):(a.gain-b.gain));
+  const tbd=document.querySelector('#tbl tbody'); tbd.innerHTML='';
+  rows.forEach(r=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td>'+r.name+'</td><td class="mono">'+r.cu.toFixed(1)+'</td><td class="mono">'+badge(r.gain)+'</td>';
+    tbd.appendChild(tr);
+  });
+}
+document.getElementById('applyBrand').addEventListener('click',()=>{
+  const hex=document.getElementById('brandHex').value.trim();
+  if(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex)){
+    document.documentElement.style.setProperty('--accent',hex);
+    document.querySelector('.accentLine').style.background=hex;
+    document.querySelector('.prog').style.borderColor=hex+'33';
+    document.querySelector('.prog').style.background=hex+'12';
+    alert('Akzentfarbe gesetzt: '+hex);
+  }else{alert('Bitte gültigen HEX-Wert, z. B. #33906C')}
+});
+document.getElementById('btnRecalc').addEventListener('click',recalc);
+document.getElementById('btnSort').addEventListener('click',()=>{sortDesc=!sortDesc;recalc()});
+document.getElementById('kind').addEventListener('change',recalc);
+Array.prototype.forEach.call(document.querySelectorAll('input'),el=>el.addEventListener('input',recalc));
+recalc();
+</script>
+</body>
+</html>
